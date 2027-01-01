@@ -6,7 +6,7 @@ export const resolveImage = (src) => {
 }
 
 const localPhotos = {
-  'photo-1512343879784-a960bf40e7f2': 'cosy-casa/cosy-casa-3.jpeg',
+  'photo-1512343879784-a960bf40e7f2': 'coastal-escape-assagao/assagao-1.jpeg',
   'photo-1599661046827-dacff0c0f09a': 'heritage-haven-jaipur/heritage-haven-1.jpeg',
   'photo-1519681393784-d120267933ba': 'hillside-haven/hillside-haven-1.jpeg',
   'photo-1600607687939-ce8a6c25118c': 'casa-aurelia/casa-aurelia-1.jpeg',
