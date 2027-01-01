@@ -59,7 +59,7 @@ export function EnquiryForm({ subject = 'Stay enquiry', property, compact = fals
     }
     setLoading(true)
     try {
-      const response = await fetch('/api/enquiries', {
+      const response = await fetch('./api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
