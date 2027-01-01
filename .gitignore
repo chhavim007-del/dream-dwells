@@ -1,0 +1,4 @@
+.venv/
+.vscode/
+*.enhanced
+img/originals/
