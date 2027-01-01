@@ -558,6 +558,7 @@ img { display: block; width: 100%; }
   .search-intent { margin: -18px 0 24px; font-size: 9px; }
   .stay-destination { grid-template-columns: 1fr; gap: 13px; padding-bottom: 29px; margin-bottom: 31px; }
   .destination-story { min-height: 225px; padding: 19px; }
+  .destination-story-no-image { background: #40342b; }
   .destination-story h2 { font-size: 29px; }
   .destination-story p { font-size: 9px; }
   .stay-cards { gap: 10px; }

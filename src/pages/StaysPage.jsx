@@ -26,7 +26,7 @@ export default function StaysPage({ favourites, toggle }) {
         const group = filtered.filter((property) => property.destination === place.name)
         if (!group.length) return null
         return <section className="stay-destination" key={place.name}>
-          <div className="destination-story" style={{ backgroundImage: `linear-gradient(0deg,rgba(28,32,26,.53),rgba(28,32,26,.04)),url("${place.image}")` }}><Eyebrow light>{place.name} · INDIA</Eyebrow><h2>{place.title}</h2><p>{place.copy}</p><span>{group.length} considered homes</span></div>
+          <div className={`destination-story ${place.name === 'Goa' ? 'destination-story-no-image' : ''}`} style={place.name === 'Goa' ? undefined : { backgroundImage: `linear-gradient(0deg,rgba(28,32,26,.53),rgba(28,32,26,.04)),url("${place.image}")` }}><Eyebrow light>{place.name} · INDIA</Eyebrow><h2>{place.title}</h2><p>{place.copy}</p><span>{group.length} considered homes</span></div>
           <div className="stay-cards">{group.map((property) => <PropertyCard key={property.slug} property={property} favourites={favourites} onToggle={toggle} searchParams={params} />)}</div>
         </section>
       }) : <section className="filtered-stays"><div className="filtered-title"><div><Eyebrow>Explore {chosen}</Eyebrow><h2>{chosen === 'Goa' ? 'Sun, sea & serenity' : chosen === 'Jaipur' ? 'A city rich in stories' : 'A little closer to the clouds'}</h2></div><span>{filtered.length} homes</span></div><div className="property-grid">{filtered.map((property) => <PropertyCard key={property.slug} property={property} favourites={favourites} onToggle={toggle} searchParams={params} />)}</div></section>}
