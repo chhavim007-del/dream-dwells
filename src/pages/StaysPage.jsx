@@ -18,7 +18,7 @@ export default function StaysPage({ favourites, toggle }) {
   ), [chosen, guests])
   const staySearch = { checkIn, checkOut, guests: guests ? String(guests) : undefined }
   return <>
-    <PageHero eyebrow="The Dream Dwells collection" title={<>Discover your<br /><em>perfect getaway.</em></>} copy="Handpicked homes across Goa, Jaipur and Mussoorie — each one a little different, all of them a little more yours." image="stays-background.jpeg" />
+    <PageHero eyebrow="The Dream Dwells collection" title={<>Discover your<br /><em>perfect getaway.</em></>} copy="Handpicked homes across Goa, Jaipur and Mussoorie — each one a little different, all of them a little more yours." image="destinations/goa-beach.jpeg" />
     <section className="stays-main">
       <div className="filter-bar" role="group" aria-label="Filter by destination">{filters.map((filter) => <button key={filter} className={chosen === filter ? 'filter-active' : ''} onClick={() => { const next = Object.fromEntries(params.entries()); if (filter === 'All locations') delete next.location; else next.location = filter; setParams(next) }}>{filter === 'All locations' ? null : <MapPin size={14} />}{filter}</button>)}</div>
       {(guests || checkIn || checkOut) && <p className="search-intent">Showing homes{guests ? ` for ${guests} ${guests === 1 ? 'guest' : 'guests'}` : ''}{checkIn ? ` · ${checkIn}` : ''}{checkOut ? ` to ${checkOut}` : ''}. Dates are confirmed with our team.</p>}

@@ -242,7 +242,7 @@ img { display: block; width: 100%; }
 .search-intent { margin: -31px 0 31px; text-align: center; color: var(--muted); font-size: 10px; }
 .stay-destination { display: grid; grid-template-columns: .7fr 1.8fr; gap: 35px; padding: 0 0 45px; margin-bottom: 45px; border-bottom: 1px solid var(--line); }
 .destination-story { min-height: 350px; padding: 25px; color: #f8f4e9; background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; }
-.destination-story h2 { font: 400 clamp(26px,3vw,38px)/1.12 var(--serif); margin: 12px 0; }
+.destination-story h2 { color: #fffaf0; font: 400 clamp(26px,3vw,38px)/1.12 var(--serif); margin: 12px 0; }
 .destination-story p { font-size: 10px; line-height: 1.7; max-width: 270px; color: rgba(255,255,255,.84); }
 .destination-story > span:last-child { font-size: 8px; letter-spacing: .12em; text-transform: uppercase; margin-top: 10px; }
 .stay-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: center; gap: 16px; }
