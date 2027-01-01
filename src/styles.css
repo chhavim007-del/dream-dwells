@@ -693,6 +693,27 @@ img { display: block; width: 100%; }
   .gallery-grid.gallery-grid-many .gallery-thumb:nth-of-type(8),
   .gallery-grid.gallery-grid-many .gallery-thumb:last-child { grid-column: auto; }
   .gallery-grid .gallery-thumb { aspect-ratio: 1.35; }
+  .gallery-grid,
+  .gallery-grid.gallery-grid-many {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  .gallery-grid::-webkit-scrollbar { display: none; }
+  .gallery-grid .gallery-main,
+  .gallery-grid .gallery-thumb,
+  .gallery-grid.gallery-grid-many .gallery-main,
+  .gallery-grid.gallery-grid-many .gallery-thumb {
+    flex: 0 0 88%;
+    width: 88%;
+    min-height: 280px;
+    aspect-ratio: 1.25;
+    scroll-snap-align: start;
+  }
   .testimonial-section { grid-template-columns: 1fr; }
   .testimonial-thumb { justify-self: start; }
 }

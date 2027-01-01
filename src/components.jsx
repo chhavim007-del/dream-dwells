@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, Heart, LoaderCircle } from 'lucide-react'
+import { ArrowRight, Check, Heart, MessageCircle } from 'lucide-react'
+import { resolveImage } from './data'
 
 export const localDateValue = () => {
   const now = new Date()
@@ -12,7 +13,7 @@ export function Eyebrow({ children, light = false }) {
 }
 
 export function PageHero({ eyebrow, title, copy, image, align = 'left', compact = false }) {
-  return <section className={`page-hero ${compact ? 'page-hero-compact' : ''} hero-${align}`} style={{ backgroundImage: `linear-gradient(90deg, rgba(22,27,20,.63), rgba(22,27,20,.1)), url("${image}")` }}>
+  return <section className={`page-hero ${compact ? 'page-hero-compact' : ''} hero-${align}`} style={{ backgroundImage: `linear-gradient(90deg, rgba(22,27,20,.63), rgba(22,27,20,.1)), url("${resolveImage(image)}")` }}>
     <div className="page-hero-content"><Eyebrow light>{eyebrow}</Eyebrow><h1>{title}</h1>{copy && <p>{copy}</p>}</div>
   </section>
 }
@@ -42,11 +43,10 @@ export function PropertyCard({ property, favourites, onToggle, searchParams }) {
 }
 
 export function EnquiryForm({ subject = 'Stay enquiry', property, compact = false, staySearch }) {
-  const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [minCheckOut, setMinCheckOut] = useState(staySearch?.checkIn || '')
 
-  async function submit(event) {
+  function submit(event) {
     event.preventDefault()
     setError('')
     const form = event.currentTarget
@@ -57,47 +57,19 @@ export function EnquiryForm({ subject = 'Stay enquiry', property, compact = fals
       setError('Please choose a check-out date after your check-in.')
       return
     }
-    setLoading(true)
-    try {
-      const response = await fetch('./api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: data.get('name'),
-          email: data.get('email'),
-          phone: data.get('phone'),
-          subject: data.get('subject') || subject,
-          message: data.get('message'),
-          property_slug: property?.slug || null,
-          check_in: checkIn || null,
-          check_out: checkOut || null,
-          guests: data.get('guests') ? Number(data.get('guests')) : null,
-        }),
-      })
-      const result = await response.json()
-      if (!response.ok) {
-        const message = typeof result.detail === 'string' ? result.detail : 'Please check the information you entered and try again.'
-        throw new Error(message)
-      }
-      const whatsappMessage = [
-        'New Dream Dwells enquiry',
-        `Reference: ${result.reference}`,
-        `Name: ${data.get('name')}`,
-        `Email: ${data.get('email')}`,
-        `Phone: ${data.get('phone')}`,
-        `Subject: ${data.get('subject') || subject}`,
-        property ? `Property: ${property.name}` : '',
-        checkIn ? `Check-in: ${checkIn}` : '',
-        checkOut ? `Check-out: ${checkOut}` : '',
-        data.get('guests') ? `Guests: ${data.get('guests')}` : '',
-        `Message: ${data.get('message')}`,
-      ].filter(Boolean).join('\n')
-      window.location.assign(`https://wa.me/919829855053?text=${encodeURIComponent(whatsappMessage)}`)
-    } catch (submissionError) {
-      setError(submissionError.message || 'Something went wrong. Please try again.')
-    } finally {
-      setLoading(false)
-    }
+    const whatsappMessage = [
+      'New Dream Dwells enquiry',
+      `Name: ${data.get('name')}`,
+      `Email: ${data.get('email')}`,
+      `Phone: ${data.get('phone')}`,
+      `Subject: ${data.get('subject') || subject}`,
+      property ? `Property: ${property.name}` : '',
+      checkIn ? `Check-in: ${checkIn}` : '',
+      checkOut ? `Check-out: ${checkOut}` : '',
+      data.get('guests') ? `Guests: ${data.get('guests')}` : '',
+      `Message: ${data.get('message')}`,
+    ].filter(Boolean).join('\n')
+    window.location.assign(`https://wa.me/919829855053?text=${encodeURIComponent(whatsappMessage)}`)
   }
 
   return <form id="enquiry-form" className={`enquiry-form ${compact ? 'form-compact' : ''}`} onSubmit={submit}>
@@ -116,11 +88,11 @@ export function EnquiryForm({ subject = 'Stay enquiry', property, compact = fals
     </div>}
     <label>Your message<textarea name="message" required minLength="10" maxLength="4000" rows={compact ? 4 : 5} placeholder={property ? 'Tell us a little about your stay…' : 'How can we help you?'} /></label>
     {error && <p className="form-error" role="alert">{error}</p>}
-    <button className="button button-dark form-submit" type="submit" disabled={loading}>{loading ? <><LoaderCircle size={17} className="spin" /> Sending enquiry…</> : <>Send your enquiry <ArrowRight size={16} /></>}</button>
-    <span className="form-note"><Check size={13} /> Your details are only used to respond to your enquiry.</span>
+    <button className="button button-dark form-submit" type="submit"><MessageCircle size={16} /> Send through WhatsApp <ArrowRight size={16} /></button>
+    <span className="form-note"><Check size={13} /> Your enquiry will open in WhatsApp with these details prefilled.</span>
   </form>
 }
 
 export function ImageBand({ image, children, className = '' }) {
-  return <section className={`image-band ${className}`} style={{ backgroundImage: `linear-gradient(rgba(27,34,27,.36),rgba(27,34,27,.48)),url("${image}")` }}>{children}</section>
+  return <section className={`image-band ${className}`} style={{ backgroundImage: `linear-gradient(rgba(27,34,27,.36),rgba(27,34,27,.48)),url("${resolveImage(image)}")` }}>{children}</section>
 }

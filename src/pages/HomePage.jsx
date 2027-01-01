@@ -8,6 +8,7 @@ function StaySearch() {
   const navigate = useNavigate()
   const [guests, setGuests] = useState(2)
   const [destination, setDestination] = useState('Goa')
+  const [checkIn, setCheckIn] = useState('')
   const [error, setError] = useState('')
   function search(event) {
     event.preventDefault()
@@ -26,8 +27,8 @@ function StaySearch() {
   const today = localDateValue()
   return <form className="stay-search" onSubmit={search}>
     <label className="search-field destination-field"><MapPin size={18} /><span><small>Destination</small><select value={destination} onChange={(event) => setDestination(event.target.value)} aria-label="Destination">{['Goa', 'Jaipur', 'Mussoorie'].map((place) => <option key={place}>{place}</option>)}</select></span><ChevronDown size={14} /></label>
-    <label className="search-field"><CalendarDays size={18} /><span><small>Check-in</small><input type="date" name="checkIn" min={today} aria-label="Check-in date" /></span></label>
-    <label className="search-field"><CalendarDays size={18} /><span><small>Check-out</small><input type="date" name="checkOut" min={today} aria-label="Check-out date" /></span></label>
+    <label className="search-field"><CalendarDays size={18} /><span><small>Check-in</small><input type="date" name="checkIn" min={today} value={checkIn} onChange={(event) => setCheckIn(event.target.value)} aria-label="Check-in date" /></span></label>
+    <label className="search-field"><CalendarDays size={18} /><span><small>Check-out</small><input type="date" name="checkOut" min={checkIn || today} aria-label="Check-out date" /></span></label>
     <div className="search-field guest-field"><Menu size={18} /><span><small>Guests</small><span className="guest-count"><button type="button" aria-label="Remove a guest" onClick={() => setGuests((value) => Math.max(1, value - 1))}><Minus size={12} /></button>{guests} {guests === 1 ? 'guest' : 'guests'}<button type="button" aria-label="Add a guest" onClick={() => setGuests((value) => Math.min(12, value + 1))}><Plus size={12} /></button></span></span></div>
     <button className="button button-dark search-submit" type="submit">Find your stay <ArrowRight size={15} /></button>
     {error && <span className="search-error" role="alert">{error}</span>}

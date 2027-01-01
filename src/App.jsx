@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, Route, Routes, useLocation } from 'react-router-dom'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import { ArrowRight, Menu, MessageCircle, X } from 'lucide-react'
 import { PropertyCard } from './components'
 import HomePage from './pages/HomePage'
 import StaysPage from './pages/StaysPage'
@@ -12,12 +12,12 @@ import ContactPage from './pages/ContactPage'
 import ThankYouPage from './pages/ThankYouPage'
 
 const navItems = [
-  ['Home', './'],
-  ['Our stays', './stays'],
-  ['Property management', './management'],
-  ['About us', './about'],
-  ['Experiences', './experiences'],
-  ['Contact', './contact'],
+  ['Home', '/'],
+  ['Our stays', '/stays'],
+  ['Property management', '/management'],
+  ['About us', '/about'],
+  ['Experiences', '/experiences'],
+  ['Contact', '/contact'],
 ]
 
 export function useFavourites() {
@@ -46,13 +46,13 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
   useEffect(() => setOpen(false), [location.pathname])
-  return <header className={`site-header ${location.pathname === './' ? 'home-header' : ''}`}>
+  return <header className={`site-header ${location.pathname === '/' ? 'home-header' : ''}`}>
     <Brand />
     <button className="menu-toggle" onClick={() => setOpen((value) => !value)} aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open}>
       {open ? <X size={22} /> : <Menu size={22} />}
     </button>
     <nav className={`main-nav ${open ? 'nav-open' : ''}`} aria-label="Main navigation">
-      {navItems.map(([label, path]) => <Link key={path} to={path} className={location.pathname === path || (path === './stays' && location.pathname.startsWith('./property')) ? 'active' : ''}>{label}</Link>)}
+      {navItems.map(([label, path]) => <Link key={path} to={path} className={location.pathname === path || (path === '/stays' && location.pathname.startsWith('/property')) ? 'active' : ''}>{label}</Link>)}
     </nav>
     <Link to="/stays" className="button button-small header-cta">Book your stay <ArrowRight size={14} /></Link>
   </header>
@@ -63,7 +63,7 @@ export function Footer() {
     <div className="footer-main">
       <div className="footer-brand"><Brand light /><p>Thoughtful stays, considered living.<br />A little more room to feel at home.</p></div>
       <div><span className="footer-heading">Explore</span>{navItems.slice(0, 5).map(([label, path]) => <Link key={path} to={path}>{label}</Link>)}</div>
-      <div><span className="footer-heading">Get in touch</span><a href="tel:+919829855053">+91 9829855053</a><a href="https://wa.me/?text=Hello%20Dream%20Dwells%2C%20I%27d%20love%20to%20know%20more." target="_blank" rel="noreferrer">WhatsApp us</a></div>
+      <div><span className="footer-heading">Get in touch</span><a href="tel:+919829855053">+91 9829855053</a><a href="https://wa.me/919829855053?text=Hello%20Dream%20Dwells%2C%20I%27d%20love%20to%20know%20more." target="_blank" rel="noreferrer">WhatsApp us</a></div>
     </div>
     <div className="footer-bottom"><span>© {new Date().getFullYear()} Dream Dwells. All rights reserved.</span><span>Made for the moments that matter.</span></div>
   </footer>
@@ -95,7 +95,7 @@ function ScrollToTop() {
 }
 
 function PageShell() {
-  return <><Header /><main><Outlet /></main><Footer /><a className="whatsapp-float" href="https://wa.me/?text=Hello%20Dream%20Dwells%2C%20I%27d%20love%20to%20know%20more." target="_blank" rel="noreferrer" aria-label="Chat with Dream Dwells on WhatsApp">◉</a></>
+  return <><Header /><main><Outlet /></main><Footer /><a className="whatsapp-float" href="https://wa.me/919829855053?text=Hello%20Dream%20Dwells%2C%20I%27d%20love%20to%20know%20more." target="_blank" rel="noreferrer" aria-label="Chat with Dream Dwells on WhatsApp"><MessageCircle size={23} /></a></>
 }
 
 export default function App() {

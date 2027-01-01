@@ -38,7 +38,7 @@ export default function PropertyPage({ favourites, toggle }) {
         <div className="detail-section"><Eyebrow>Plan your stay</Eyebrow><h2>Availability & enquiries</h2><p>Tell us a little about your plans. Our team will be in touch to confirm availability and help make your stay just right.</p></div>
         <EnquiryForm property={property} staySearch={staySearch} />
       </div>
-      <aside className="detail-aside"><div className="price-card"><Eyebrow>From</Eyebrow><strong>{property.price}</strong><span>per night · taxes may apply</span><a className="button button-dark" href="#enquiry-form">Enquire about this stay <ArrowRight size={15} /></a><small>No payment is needed to enquire.</small></div><div className="detail-help"><h3>Need a hand?</h3><p>We’re happy to help you find the right home.</p><Link to="/contact" className="text-link">Speak with our team <ArrowRight size={14} /></Link></div></aside>
+      <aside className="detail-aside"><div className="price-card"><Eyebrow>From</Eyebrow><strong>{property.price}</strong><span>per night · taxes may apply</span><button type="button" className="button button-dark" onClick={() => document.getElementById('enquiry-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Enquire about this stay <ArrowRight size={15} /></button><small>No payment is needed to enquire.</small></div><div className="detail-help"><h3>Need a hand?</h3><p>We’re happy to help you find the right home.</p><Link to="/contact" className="text-link">Speak with our team <ArrowRight size={14} /></Link></div></aside>
     </div>
   </section>
 }
