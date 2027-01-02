@@ -648,6 +648,345 @@ img { display: block; width: 100%; }
   .thank-card h2 { font-size: 18px; }
   .thank-card > p { font-size: 13px; }
 }
+
+/* Dark theme */
+:root {
+  color: #eee9df;
+  background: #101310;
+  --paper: #141814;
+  --cream: #1d221d;
+  --sand: #34392f;
+  --ink: #f1ede4;
+  --olive: #87916f;
+  --olive-2: #a8ad90;
+  --muted: #aaa99f;
+  --line: #343a33;
+}
+
+body,
+.property-detail,
+.stays-main,
+.thank-card,
+.testimonial-section,
+.about-reviews,
+.not-found {
+  color: #eee9df;
+  background: #101310;
+}
+
+.site-header,
+.main-nav,
+.stay-search,
+.property-card,
+.filter-bar,
+.detail-help,
+.thank-card,
+.review-card,
+.vision-grid article,
+.contact-form-card,
+.price-card,
+.contact-details > a > span {
+  background: #171b17;
+  color: #eee9df;
+  border-color: #343a33;
+}
+
+.site-header {
+  background: rgba(20, 24, 20, .96);
+  border-bottom-color: #343a33;
+}
+
+.home-header {
+  background: linear-gradient(180deg, rgba(7, 10, 8, .72), rgba(7, 10, 8, 0));
+  border-bottom: 0;
+}
+
+.home-header .brand,
+.home-header .main-nav a,
+.home-header .menu-toggle {
+  color: #fffaf0;
+}
+
+.brand,
+.main-nav a,
+.section-heading h2,
+.services-intro h2,
+.owner-copy h2,
+.destination-story h2,
+.testimonial-side h2,
+.management-intro h2,
+.process-heading h2,
+.owner-why h2,
+.management-contact-intro h2,
+.story-copy h2,
+.vision-section h2,
+.about-difference h2,
+.experience-copy h2,
+.contact-aside h2,
+.contact-form-card h2,
+.detail-heading h1,
+.detail-overview h2,
+.detail-section h2,
+.property-card-title > div > a,
+.filtered-title h2,
+.vision-grid h3,
+.review-card blockquote,
+.thank-card h1,
+.thank-card h2,
+.thank-card > p,
+.reference-number,
+.amenity-list span,
+.highlight-list li,
+.experience-copy li,
+.contact-details strong {
+  color: #eee9df;
+}
+
+.main-nav a:hover,
+.main-nav a.active,
+.detail-breadcrumb a:hover {
+  color: #cdd3b9;
+}
+
+.main-nav a::after,
+.main-nav a.active::after {
+  background: #a8ad90;
+}
+
+.button-dark,
+.filter-bar button.filter-active,
+.search-submit {
+  background: #87916f;
+  color: #101310;
+}
+
+.button-dark:hover,
+.filter-bar button.filter-active:hover {
+  background: #a0aa82;
+}
+
+.button-outline {
+  color: #eee9df;
+  border-color: #687060;
+}
+
+.button-outline:hover,
+.button-cream:hover {
+  background: #87916f;
+  color: #101310;
+  border-color: #87916f;
+}
+
+.button-cream,
+.header-cta,
+.heart-button,
+.property-rating,
+.gallery-main > span,
+.guest-count button {
+  background: #e7e2d7;
+  color: #171b17;
+}
+
+.services-section,
+.owner-feature,
+.management-services,
+.management-contact,
+.vision-section,
+.management-process,
+.contact-form-card,
+.site-footer,
+.search-field,
+.property-meta,
+.detail-content hr,
+.property-description,
+.detail-section > p,
+.detail-help p,
+.management-intro-copy > p,
+.story-copy > p,
+.difference-copy > p,
+.owner-why > p,
+.process-heading > p,
+.process-step p,
+.contact-aside > p,
+.contact-details,
+.experience-copy > p,
+.experience-copy li,
+.amenity-list span,
+.highlight-list li,
+.form-note,
+.search-intent,
+.filtered-title > span,
+.detail-location,
+.detail-breadcrumb,
+.property-card-title > div > span,
+.footer-bottom {
+  color: #aaa99f;
+  border-color: #343a33;
+}
+
+.services-section,
+.owner-feature,
+.management-services,
+.management-contact,
+.vision-section,
+.contact-form-card,
+.price-card,
+.review-card,
+.management-service,
+.management-service-grid,
+.process-list,
+.process-step,
+.contact-details > a,
+.experience-row,
+.experience-copy li,
+.gallery-grid button,
+.stay-destination,
+.detail-breadcrumb,
+.detail-content hr,
+.property-meta,
+.amenity-list span,
+.search-field,
+.filter-bar,
+.property-card {
+  background-color: #171b17;
+  border-color: #343a33;
+}
+
+.management-process,
+.site-footer {
+  background: #252920;
+}
+
+.management-service,
+.management-service-grid,
+.process-list,
+.process-step,
+.contact-details,
+.contact-details > a,
+.experience-row,
+.stay-destination,
+.detail-breadcrumb,
+.detail-content hr,
+.property-meta,
+.amenity-list span,
+.experience-copy li {
+  border-color: #343a33;
+}
+
+.search-field select,
+.search-field input,
+.guest-count,
+.filter-bar button,
+.enquiry-form input,
+.enquiry-form textarea,
+.enquiry-form select,
+.enquiry-form label,
+.contact-destinations,
+.contact-destinations strong,
+.property-description,
+.detail-overview p,
+.detail-section > p,
+.detail-help p,
+.destination-story p,
+.destination-story > span,
+.process-step h3,
+.management-service h3,
+.service-item h3,
+.service-item p,
+.owner-copy li,
+.footer-main > div:not(:first-child) > a,
+.footer-heading,
+.footer-brand p,
+.footer-script {
+  color: #c7c7bd;
+}
+
+.enquiry-form input,
+.enquiry-form textarea,
+.enquiry-form select,
+.filter-bar,
+.stay-search,
+.detail-help,
+.price-card,
+.contact-form-card,
+.review-card,
+.vision-grid article {
+  background: #171b17;
+  border-color: #343a33;
+}
+
+.enquiry-form input::placeholder,
+.enquiry-form textarea::placeholder {
+  color: #73786f;
+}
+
+.text-link,
+.eyebrow,
+.footer-heading,
+.footer-script,
+.detail-rating,
+.stars,
+.review-stars,
+.highlight-list li span,
+.contact-destinations svg,
+.detail-help .text-link {
+  color: #b3bc99;
+}
+
+.text-link {
+  border-bottom-color: #687060;
+}
+
+.property-card,
+.review-card,
+.vision-grid article,
+.contact-form-card,
+.price-card,
+.detail-help {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+}
+
+.image-band,
+.home-hero,
+.page-hero,
+.destination-card,
+.owner-image,
+.story-image,
+.experience-image,
+.management-intro-image,
+.destination-story,
+.thank-you-page {
+  background-color: #242824;
+}
+
+.footer-main,
+.footer-bottom,
+.site-footer {
+  color: #c7c7bd;
+}
+
+.footer-bottom {
+  border-top-color: #454a41;
+}
+
+.whatsapp-float {
+  background: #87916f;
+  color: #101310;
+}
+
+@media (max-width: 760px) {
+  .main-nav {
+    background: #171b17;
+  }
+
+  .main-nav a {
+    border-bottom-color: #343a33;
+  }
+
+  .site-header.home-header {
+    background: linear-gradient(180deg, rgba(7, 10, 8, .72), rgba(7, 10, 8, 0));
+  }
+}
 @media (max-width: 380px) {
   .header-cta { font-size: 0; gap: 0; width: 35px; padding: 0; }
   .header-cta svg { width: 15px; }
